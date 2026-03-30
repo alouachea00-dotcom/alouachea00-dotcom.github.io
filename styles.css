@@ -1,0 +1,588 @@
+﻿:root {
+  --bg: #040806;
+  --bg2: #091412;
+  --panel: rgba(7, 20, 16, 0.78);
+  --panel-strong: rgba(10, 28, 22, 0.92);
+  --text: #d6ffe8;
+  --muted: #8bbfa8;
+  --neon: #22ff8b;
+  --neon-soft: rgba(34, 255, 139, 0.3);
+  --cyan: #6dfcff;
+  --accent: #ffe66b;
+  --border: rgba(34, 255, 139, 0.35);
+  --shadow: rgba(5, 20, 14, 0.6);
+  --warning: #ff9f5a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Rajdhani", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #0d231c 0%, var(--bg) 55%)
+    fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(35, 255, 139, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(35, 255, 139, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#code-stream {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#code-text {
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(34, 255, 139, 0.55);
+  padding: 20px 6vw;
+  white-space: pre;
+  animation: scrollCode 160s linear infinite;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(255, 255, 255, 0.02) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+body.scan-off .scanlines {
+  opacity: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 3;
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  padding: 90px 0 60px;
+}
+
+.hero {
+  display: grid;
+  gap: 24px;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: rgba(8, 24, 18, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+}
+
+h1,
+h2 {
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  position: relative;
+  line-height: 1.05;
+}
+
+.glitch {
+  color: var(--neon);
+  text-shadow: 0 0 15px rgba(34, 255, 139, 0.6);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0.75;
+}
+
+.glitch::before {
+  color: var(--cyan);
+  transform: translate(2px, -2px);
+  animation: glitch 2.2s infinite ease-in-out alternate;
+}
+
+.glitch::after {
+  color: var(--accent);
+  transform: translate(-2px, 2px);
+  animation: glitch 1.6s infinite ease-in-out alternate-reverse;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  max-width: 640px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.system-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 14px;
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  background: rgba(8, 22, 16, 0.7);
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+}
+
+.system-item span {
+  color: var(--neon);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn.primary {
+  background: linear-gradient(
+    120deg,
+    rgba(34, 255, 139, 0.2),
+    rgba(109, 252, 255, 0.2)
+  );
+  box-shadow: 0 0 20px rgba(34, 255, 139, 0.25);
+}
+
+.btn.ghost {
+  border-style: dashed;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 0 30px rgba(34, 255, 139, 0.4);
+}
+
+.hero-card {
+  border: 1px solid var(--border);
+  padding: 18px 22px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px var(--shadow);
+  width: min(420px, 90vw);
+}
+
+.label {
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.protocol,
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.protocol li,
+.skills li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.protocol li::before,
+.skills li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  color: var(--neon);
+}
+
+.grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 20px 22px;
+  box-shadow: 0 12px 26px var(--shadow);
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(34, 255, 139, 0.08),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.panel:hover::after {
+  transform: translateX(100%);
+}
+
+.panel h2 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.warning {
+  color: var(--warning);
+  font-family: "Share Tech Mono", "Consolas", monospace;
+}
+
+.warning span {
+  color: var(--neon);
+}
+
+.tag-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: rgba(7, 30, 20, 0.7);
+}
+
+.vault {
+  display: grid;
+  gap: 10px;
+}
+
+.vault-card {
+  padding: 10px 12px;
+  border: 1px dashed var(--border);
+  background: rgba(9, 30, 22, 0.7);
+  font-family: "Share Tech Mono", "Consolas", monospace;
+}
+
+.meter {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.meter-bar {
+  height: 8px;
+  background: rgba(34, 255, 139, 0.1);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.meter-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon), var(--cyan));
+  box-shadow: 0 0 10px rgba(34, 255, 139, 0.45);
+}
+
+.timer {
+  border: 1px solid var(--border);
+  padding: 14px;
+  background: rgba(6, 26, 18, 0.75);
+  box-shadow: inset 0 0 20px rgba(34, 255, 139, 0.08);
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  text-transform: uppercase;
+}
+
+.timer-label {
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.timer-value {
+  font-size: 2rem;
+  color: var(--neon);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.timer-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.key-box {
+  border: 1px solid var(--border);
+  padding: 14px;
+  background: rgba(6, 26, 18, 0.75);
+  box-shadow: inset 0 0 20px rgba(34, 255, 139, 0.08);
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  margin-bottom: 16px;
+}
+
+.key-title {
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.key-value {
+  color: var(--neon);
+  font-size: 0.95rem;
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+
+.key-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-family: "Share Tech Mono", "Consolas", monospace;
+}
+
+.wide {
+  margin-top: 24px;
+}
+
+.message {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.signature {
+  margin-top: 16px;
+  font-family: "Share Tech Mono", "Consolas", monospace;
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.boot {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #0b1a14 0%, #040806 60%);
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.boot-inner {
+  width: min(680px, 92vw);
+  border: 1px solid var(--border);
+  background: var(--panel-strong);
+  padding: 24px;
+  box-shadow: 0 0 30px rgba(34, 255, 139, 0.3);
+  font-family: "Share Tech Mono", "Consolas", monospace;
+}
+
+.boot-title {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.boot-text {
+  min-height: 190px;
+  white-space: pre-wrap;
+  margin: 0 0 18px;
+  color: var(--neon);
+}
+
+.boot-progress {
+  height: 6px;
+  background: rgba(34, 255, 139, 0.1);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.boot-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--neon), var(--cyan));
+  animation: bootbar 9s ease-in-out forwards;
+}
+
+.boot-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+body.boot-done .boot {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes bootbar {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+  20% {
+    clip-path: inset(10% 0 50% 0);
+    transform: translate(3px, -2px);
+  }
+  40% {
+    clip-path: inset(40% 0 20% 0);
+    transform: translate(-3px, 2px);
+  }
+  60% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate(2px, 1px);
+  }
+  80% {
+    clip-path: inset(20% 0 45% 0);
+    transform: translate(-2px, -1px);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes scrollCode {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding-top: 70px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

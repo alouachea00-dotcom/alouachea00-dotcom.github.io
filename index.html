@@ -1,0 +1,196 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maroua | Birthday Lock Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="code-stream" aria-hidden="true">
+      <pre id="code-text"></pre>
+    </div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div id="boot" class="boot" role="dialog" aria-label="System boot animation">
+      <div class="boot-inner">
+        <div class="boot-title">LOCK SEQUENCE // BIRTHDAY OVERRIDE</div>
+        <pre id="boot-text" class="boot-text" aria-live="polite"></pre>
+        <div class="boot-progress" aria-hidden="true">
+          <div class="boot-bar"></div>
+        </div>
+        <div class="boot-hint">Press any key to skip</div>
+      </div>
+    </div>
+
+    <main class="container">
+      <header class="hero">
+        <div class="status">ENCRYPTED CONSOLE // SCARY-FUN MODE</div>
+        <h1 class="glitch" data-text="Happy Birthday, Maroua">
+          Happy Birthday, Maroua
+        </h1>
+        <p class="subtitle">
+          This is a playful hacker-style birthday screen. No real files touched -
+          just a dramatic vibe for a great day.
+        </p>
+        <div class="system-strip">
+          <div class="system-item">Host: <span>MAROUA</span></div>
+          <div class="system-item">Uptime: <span id="uptime">00:00:00</span></div>
+          <div class="system-item">Cipher: <span>NEON-256</span></div>
+          <div class="system-item">Threat: <span>FUN-ONLY</span></div>
+          <div class="system-item">Signal: <span>STABLE</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#decrypt">Decrypt Wishes</a>
+          <button class="btn ghost" id="toggle-scan" type="button">
+            Toggle Scanlines
+          </button>
+        </div>
+        <div class="hero-card">
+          <div class="label">ENCRYPTED WISH PACK</div>
+          <ul class="protocol">
+            <li>Year +1 unlocked</li>
+            <li>Joy buffer maxed</li>
+            <li>Laughs queued</li>
+            <li>Friendship protocol stable</li>
+          </ul>
+        </div>
+      </header>
+
+      <section id="decrypt" class="grid">
+        <div class="panel reveal">
+          <h2>LOCK SCREEN</h2>
+          <p class="warning">
+            Files encrypted: <span>Birthday-2026.wish</span>
+          </p>
+          <p>
+            Threat level: theatrical. Mission: celebrate Maroua with style.
+          </p>
+          <div class="tag-row">
+            <span class="tag">SIMULATION ONLY</span>
+            <span class="tag">GREEN MODE</span>
+            <span class="tag">SAFE FUN</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h2>DECRYPT STEPS</h2>
+          <ol class="steps">
+            <li>Insert cake slice</li>
+            <li>Authenticate laughs</li>
+            <li>Enable playlist</li>
+            <li>Grant extra hugs (optional)</li>
+          </ol>
+        </div>
+
+        <div class="panel reveal">
+          <h2>WISH PAYLOAD</h2>
+          <ul class="skills">
+            <li>Peace and good health</li>
+            <li>Big wins all year</li>
+            <li>Creative energy nonstop</li>
+            <li>Moments worth screenshotting</li>
+          </ul>
+        </div>
+
+        <div class="panel reveal">
+          <h2>ACCESS LOG</h2>
+          <div class="vault">
+            <div class="vault-card">00:00:01 - Console online</div>
+            <div class="vault-card">00:00:12 - Party mode enabled</div>
+            <div class="vault-card">00:00:19 - Smile detected</div>
+            <div class="vault-card">00:00:27 - Wishes delivered</div>
+            <div class="vault-card">00:00:44 - Confetti sync verified</div>
+            <div class="vault-card">00:00:53 - Snack firewall opened</div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h2>ENCRYPTION MAP</h2>
+          <div class="meter">
+            <div class="meter-label">Wish file</div>
+            <div class="meter-bar"><span style="width: 92%"></span></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Laugh cache</div>
+            <div class="meter-bar"><span style="width: 86%"></span></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Party signal</div>
+            <div class="meter-bar"><span style="width: 98%"></span></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label">Friendship link</div>
+            <div class="meter-bar"><span style="width: 100%"></span></div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h2>DECRYPT COUNTDOWN</h2>
+          <div class="timer" id="decrypt-timer" data-seconds="540">
+            <div class="timer-label">TIME REMAINING</div>
+            <div class="timer-value">09:00</div>
+            <div class="timer-sub">Hold steady. Cake incoming.</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">SLOW MODE</span>
+            <span class="tag">DRAMATIC</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h2>VAULT KEY</h2>
+          <div class="key-box">
+            <div class="key-title">DECRYPT KEY</div>
+            <div class="key-value">MAROUA-7F3A-OKAY-FUN</div>
+            <div class="key-note">Key works only on smiles and cake.</div>
+          </div>
+          <div class="tag-row">
+            <span class="tag">DO NOT PAY</span>
+            <span class="tag">JUST PARTY</span>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h2>INSIDE LOGS</h2>
+          <div class="vault">
+            <div class="vault-card">00:01:12 - Inside joke #1 goes here</div>
+            <div class="vault-card">00:02:44 - Inside joke #2 goes here</div>
+            <div class="vault-card">00:03:19 - Inside joke #3 goes here</div>
+            <div class="vault-card">00:04:58 - Replace with your memory</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wide reveal">
+        <h2>NOTICE</h2>
+        <p class="message">
+          This screen is a birthday role-play for fun. No real data is touched,
+          no real encryption exists, and the only goal is a great day for Maroua.
+        </p>
+      </section>
+
+      <section class="panel wide reveal">
+        <h2>MESSAGE</h2>
+        <p class="message">
+          Wishing you a powerful, fun, and peaceful year ahead. Thanks for being
+          an awesome friend. Today is yours - enjoy every second.
+        </p>
+        <div class="signature">- From your friend</div>
+      </section>
+
+      <footer class="footer">
+        <div>Lock Console v2.0</div>
+        <div>Maroua // Birthday Override</div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
